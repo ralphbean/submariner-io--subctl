@@ -319,7 +319,7 @@ func upgradeOperator(ctx context.Context, clusterInfo *cluster.Info, repository 
 
 	repositoryInfo := image.NewRepositoryInfo(repository, upgradeOperatorVersion, imageOverride)
 
-	err = operator.Ensure(ctx, status, clusterInfo.ClientProducer, constants.OperatorNamespace, repositoryInfo.GetOperatorImage(), debug,
+	err = operator.Ensure(ctx, status, clusterInfo.ClientProducer, constants.OperatorNamespace, constants.DefaultBrokerNamespace, repositoryInfo.GetOperatorImage(), debug,
 		&httpProxyConfig)
 
 	return status.Error(err, "Error upgrading the Operator")

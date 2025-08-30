@@ -36,7 +36,7 @@ import (
 )
 
 //nolint:wrapcheck // No need to wrap errors here.
-func Ensure(ctx context.Context, status reporter.Interface, clientProducer client.Producer, operatorNamespace, operatorImage string,
+func Ensure(ctx context.Context, status reporter.Interface, clientProducer client.Producer, operatorNamespace, brokerNamespace, operatorImage string,
 	debug bool, proxyConfig *httpproxy.Config,
 ) error {
 	if created, err := opcrds.Ensure(ctx, crd.UpdaterFromControllerClient(clientProducer.ForGeneral())); err != nil {
@@ -55,7 +55,7 @@ func Ensure(ctx context.Context, status reporter.Interface, clientProducer clien
 		status.Success("Created operator namespace: %s", operatorNamespace)
 	}
 
-	if created, err := serviceaccount.Ensure(ctx, clientProducer.ForKubernetes(), operatorNamespace); err != nil {
+	if created, err := serviceaccount.Ensure(ctx, clientProducer.ForKubernetes(), operatorNamespace, brokerNamespace); err != nil {
 		return err
 	} else if created {
 		status.Success("Created operator service account and role")

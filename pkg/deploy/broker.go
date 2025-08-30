@@ -117,7 +117,7 @@ func Deploy(ctx context.Context, options *BrokerOptions, status reporter.Interfa
 
 	repositoryInfo := image.NewRepositoryInfo(options.Repository, options.ImageVersion, nil)
 
-	err = operator.Ensure(ctx, status, clientProducer, constants.OperatorNamespace, repositoryInfo.GetOperatorImage(),
+	err = operator.Ensure(ctx, status, clientProducer, constants.OperatorNamespace, options.BrokerNamespace, repositoryInfo.GetOperatorImage(),
 		options.OperatorDebug, &options.HTTPProxyConfig)
 	if err != nil {
 		return status.Error(err, "error deploying Submariner operator")

@@ -21,7 +21,7 @@ require (
 	github.com/submariner-io/lighthouse v0.22.0-m1
 	github.com/submariner-io/shipyard v0.22.0-m1
 	github.com/submariner-io/submariner v0.22.0-m1
-	github.com/submariner-io/submariner-operator v0.22.0-m1
+	github.com/submariner-io/submariner-operator v0.22.0-m0.0.20250827172342-c4c7934e7628
 	github.com/uw-labs/lichen v0.1.7
 	golang.org/x/net v0.43.0
 	golang.org/x/oauth2 v0.30.0

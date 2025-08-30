@@ -31,7 +31,7 @@ import (
 )
 
 // Ensure functions updates or installs the operator CRDs in the cluster.
-func Ensure(ctx context.Context, kubeClient kubernetes.Interface, namespace string) (bool, error) {
+func Ensure(ctx context.Context, kubeClient kubernetes.Interface, namespace, brokerNamespace string) (bool, error) {
 	createdSA, err := ensureServiceAccounts(ctx, kubeClient, namespace)
 	if err != nil {
 		return false, err

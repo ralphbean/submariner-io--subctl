@@ -31,6 +31,7 @@ import (
 	"github.com/submariner-io/subctl/pkg/serviceaccount"
 	brokeradmin "github.com/submariner-io/submariner-operator/config/broker/broker-admin"
 	brokerclient "github.com/submariner-io/submariner-operator/config/broker/broker-client"
+	submarineroperator "github.com/submariner-io/submariner-operator/config/rbac/submariner-operator"
 	"github.com/submariner-io/submariner-operator/pkg/crd"
 	"github.com/submariner-io/submariner-operator/pkg/lighthouse"
 	"github.com/submariner-io/submariner-operator/pkg/names"
@@ -124,6 +125,16 @@ func createBrokerAdministratorRoleAndSA(ctx context.Context, kubeClient kubernet
 		return errors.Wrap(err, "error creating subctl role")
 	}
 
+	_, err = ensureCertsRoles(ctx, kubeClient, inNamespace)
+	if err != nil {
+		return errors.Wrap(err, "error provisioning certs Role resource")
+	}
+
+	_, err = ensureCertsRoleBindings(ctx, kubeClient, inNamespace)
+	if err != nil {
+		return errors.Wrap(err, "error provisioning certs RoleBinding resource")
+	}
+
 	// Create the role binding
 	_, err = CreateOrUpdateBrokerAdminRoleBinding(ctx, kubeClient, inNamespace)
 	if err != nil && !apierrors.IsAlreadyExists(err) {
@@ -174,4 +185,12 @@ func CreateNewBrokerAdminSA(ctx context.Context, kubeClient kubernetes.Interface
 	_, err = serviceaccount.EnsureTokenSecret(ctx, kubeClient, inNamespace, constants.SubmarinerBrokerAdminSA)
 
 	return err
+}
+
+func ensureCertsRoles(ctx context.Context, kubeClient kubernetes.Interface, brokerNamespace string) (bool, error) {
+	return role.EnsureFromYAML(ctx, kubeClient, brokerNamespace, submarineroperator.CertsRole)
+}
+
+func ensureCertsRoleBindings(ctx context.Context, kubeClient kubernetes.Interface, brokerNamespace string) (bool, error) {
+	return rolebinding.EnsureFromYAML(ctx, kubeClient, brokerNamespace, submarineroperator.CertsRoleBinding)
 }
